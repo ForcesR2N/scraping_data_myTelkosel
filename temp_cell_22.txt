@@ -1,0 +1,34 @@
+def calculate_sentiment_score(text, lexicon_dict):
+    """
+    Hitung sentiment score berdasarkan InSet Lexicon
+    """
+    words = text.split()
+    score = sum([lexicon_dict.get(word, 0) for word in words])
+    return score
+
+def label_sentiment(score, pos_threshold=0.5, neg_threshold=-0.5):
+    """
+    Label sentiment: Positif, Negatif, Netral
+    """
+    if score > pos_threshold:
+        return 'positif'
+    elif score < neg_threshold:
+        return 'negatif'
+    else:
+        return 'netral'
+
+print("Calculating sentiment scores...")
+df['sentiment_score'] = df['review_clean'].apply(lambda x: calculate_sentiment_score(x, lexicon))
+
+print("\nSentiment score statistics:")
+print(df['sentiment_score'].describe())
+
+# Visualize score distribution
+plt.figure(figsize=(10, 5))
+plt.hist(df['sentiment_score'], bins=50, edgecolor='black')
+plt.xlabel('Sentiment Score')
+plt.ylabel('Frequency')
+plt.title('Distribution of Sentiment Scores')
+plt.axvline(x=0, color='red', linestyle='--', label='Zero')
+plt.legend()
+plt.show()
