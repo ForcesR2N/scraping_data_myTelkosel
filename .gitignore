@@ -1,5 +1,6 @@
 # Large CSV files
 mytelkomsel_reviews.csv
+subsmission_analisis_sentiment/mytelkomsel_reviews.csv
 
 # Model files (too large for GitHub)
 models/fasttext.model.wv.vectors_ngrams.npy
