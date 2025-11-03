@@ -1,0 +1,13 @@
+# Large CSV files
+mytelkomsel_reviews.csv
+
+# Model files (too large for GitHub)
+models/fasttext.model.wv.vectors_ngrams.npy
+models/
+
+# Other large files
+*.npy
+*.model
+*.bin
+*.pkl
+*.h5
